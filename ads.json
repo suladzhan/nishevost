@@ -5,7 +5,11 @@
   "end": "",
   "archive": "",
   "side": "",
+  "floor": "",
+  "floorPc": "",
+  "top": "",
+  "full": "",
+  "overlay": "",
   "reward": "",
-  "rewardPc": "",
-  "full": ""
+  "rewardPc": ""
 }
