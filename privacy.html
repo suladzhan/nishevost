@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a110b">
+<link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
+<title>Конфиденциальность — Нишевость</title>
+<style>
+body{margin:0;background:#1a110b;color:#f4e7d3;font:17px/1.55 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:28px;line-height:1.2;color:#ffcf7a}
+h2{font-size:20px;margin:28px 0 6px;color:#ffcf7a}
+a{color:#ffcf7a}
+button{font:inherit;padding:12px 16px;min-height:44px;border:3px solid #0e0805;background:#3a281b;color:inherit;cursor:pointer}
+.muted{color:#b9a084}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">← В игру</a></p>
+<h1>Конфиденциальность</h1>
+<p>Коротко: у игры нет регистрации и своего сервера. Твои ответы и результаты остаются в твоём браузере.</p>
+
+<h2>Что хранится на твоём устройстве</h2>
+<p>В памяти браузера (localStorage): сыгранные дни с вопросами и ответами, серия, рекорды, начатый забег, последние вопросы бесконечной игры, выбор звука и ответ на вопрос про cookie. Нам это не отправляется. Стереть всё можно, очистив данные сайта в настройках браузера.</p>
+<p>Код переноса на другое устройство содержит только сыгранные дни и рекорды. Он никуда не отправляется, ты копируешь его сам.</p>
+
+<h2>Реклама</h2>
+<p>Игра бесплатная, её кормит Рекламная сеть Яндекса. Код рекламы загружается, только если ты разрешишь cookie. После этого Яндекс получает технические данные: IP-адрес, сведения о браузере и устройстве, адрес страницы, cookie. Он использует их, чтобы подбирать рекламу и считать показы. Как Яндекс обращается с данными, написано в <a href="https://yandex.ru/legal/confidential/" rel="noopener">его политике конфиденциальности</a>.</p>
+<p>Откажешься — рекламы не будет, а игра останется такой же.</p>
+<p><button type="button" id="forget">Забыть мой ответ про cookie</button></p>
+<p class="muted" id="msg" role="status"></p>
+
+<h2>Хостинг</h2>
+<p>Сайт размещён на GitHub Pages. GitHub записывает IP-адреса посетителей в целях безопасности, это описано в <a href="https://docs.github.com/ru/pages/getting-started-with-github-pages/what-is-github-pages" rel="noopener">его справке</a>.</p>
+
+<h2>Вопросы</h2>
+<p>Напиши в <a href="https://github.com/suladzhan/nishevost/issues" rel="noopener">обращения на GitHub</a>.</p>
+<p class="muted">Обновлено 24 декабря 2026 года.</p>
+</main>
+<script>
+document.getElementById('forget').onclick = function () {
+  try { localStorage.removeItem('kr_ads'); } catch (e) { /* хранилище закрыто — и ответа там нет */ }
+  document.getElementById('msg').textContent = 'Готово: игра спросит ещё раз.';
+};
+</script>
+</body>
+</html>
